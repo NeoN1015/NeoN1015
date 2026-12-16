@@ -1,6 +1,8 @@
 // Draws every SVG in assets/ from content.mjs + live public GitHub data, in the portfolio's two themes.
 // Run: node scripts/build.mjs   (the Action runs it daily; GITHUB_TOKEN only raises the API rate limit)
 import { writeFile, mkdir } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { me, nav, hero, projects, live, experience, practice } from './content.mjs'
 
 const OUT = new URL('../assets/', import.meta.url)
@@ -128,7 +130,10 @@ function buttonSvg(label, big, red, withDuck, t) {
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${name}-dark.svg"><img alt="${esc(alt)}" src="assets/${name}-light.svg"${width ? ` width="${width}"` : ''}></picture>`
+// ?v=<content hash>: a changed card gets a new address, so browsers and GitHub can't keep showing the old one
+const ver = (file) => { try { return '?v=' + createHash('sha1').update(readFileSync(new URL(file, OUT))).digest('hex').slice(0, 8) } catch { return '' } }
+const src = (name, theme) => `assets/${name}-${theme}.svg${ver(`${name}-${theme}.svg`)}`
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${src(name, 'dark')}"><img alt="${esc(alt)}" src="${src(name, 'light')}"${width ? ` width="${width}"` : ''}></picture>`
 const wanted = new Map() // button file name -> [label, big, red, duck]
 function button(label, url, { big = false, red = false, withDuck = false } = {}) {
   const name = `btn-${slug(label)}-${big ? 'l' : 's'}${red ? '-red' : ''}${withDuck ? '-duck' : ''}`
@@ -284,7 +289,8 @@ console.assert(summarize([{ type: 'PushEvent', repo: { name: 'NeoN1015/X' }, cre
 // ---------- build ----------
 await mkdir(OUT, { recursive: true })
 // static cards first, so a GitHub API failure below still leaves them up to date
-await writeFile(new URL('../README.md', import.meta.url), readme())
+const writeReadme = () => writeFile(new URL('../README.md', import.meta.url), readme())
+readme() // collects the buttons it needs into `wanted`
 for (const [name, t] of Object.entries(THEMES)) {
   for (const [file, [label, big, red, withDuck]] of wanted) {
     const [w, h, body] = buttonSvg(label, big, red, withDuck, t)
@@ -295,6 +301,7 @@ for (const [name, t] of Object.entries(THEMES)) {
   const [ph, pbody] = practiceSvg(t)
   await save(`practice-${name}.svg`, 840, ph, pbody)
 }
+await writeReadme()
 
 const [days, repos, events] = await Promise.all([
   calendar(),
@@ -310,4 +317,5 @@ for (const [name, t] of Object.entries(THEMES)) {
   await save(`activity-${name}.svg`, 840, 58 + 7 * cell + 128, activitySvg(days, t), activityCss)
   await save(`stack-${name}.svg`, 840, 220, stackSvg(repos, langs, events, t))
 }
+await writeReadme() // again, so the activity cards get their new fingerprints
 console.log(`built: ${days.reduce((s, d) => s + d.n, 0)} contributions, ${repos.length} repos, ${Object.keys(langs).length} languages, ${events.length} events`)
