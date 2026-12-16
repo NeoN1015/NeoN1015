@@ -11,7 +11,7 @@
 <a href="https://neon1015.github.io/CDMwebsite/cdm.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cdm-site-s-dark.svg"><img alt="CDM site" src="assets/btn-cdm-site-s-light.svg"></picture></a>
 <a href="https://neon1015.github.io/CUPANG-ELEMENTARY-SCHOOL-/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cupang-site-s-dark.svg"><img alt="Cupang site" src="assets/btn-cupang-site-s-light.svg"></picture></a>
 </p>
-<p align="center"><sub>Muntinlupa City, PH · BS Computer Engineering, Colegio de Muntinlupa ’27 · Embedded · Full stack · Machine learning · Networks</sub></p>
+<p align="center"><sub>Muntinlupa City, PH · BS Computer Engineering, Colegio de Muntinlupa · Embedded · Full stack · Machine learning · Networks</sub></p>
 
 > I like things that work in the real world: a sensor that notices, a circuit that decides, a screen someone actually uses.
 
