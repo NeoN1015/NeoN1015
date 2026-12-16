@@ -9,7 +9,7 @@ export const me = {
   full: 'Gerald C. Esplana',
   city: 'Muntinlupa · PH',
   site: IO + 'NEON_PORTFOLIO/',
-  sub: 'Muntinlupa City, PH · BS Computer Engineering, Colegio de Muntinlupa ’27',
+  sub: 'Muntinlupa City, PH · BS Computer Engineering, Colegio de Muntinlupa',
   quote: 'I like things that work in the real world: a sensor that notices, a circuit that decides, a screen someone actually uses.',
   motto: 'Curiosity is my whole ***method:*** take it ***apart,*** learn how it ***works,*** then build it ***better.***',
 }
