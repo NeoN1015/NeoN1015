@@ -1,7 +1,7 @@
 // Draws every SVG in assets/ from content.mjs + live public GitHub data, in the portfolio's two themes.
 // Run: node scripts/build.mjs   (the Action runs it daily; GITHUB_TOKEN only raises the API rate limit)
 import { writeFile, mkdir } from 'node:fs/promises'
-import { me, hero, projects, practice } from './content.mjs'
+import { me, nav, hero, projects, live, experience, practice } from './content.mjs'
 
 const OUT = new URL('../assets/', import.meta.url)
 const THEMES = {
@@ -20,7 +20,7 @@ const DUCK = {
 const duck = (x, y, size, t, cls = '') =>
   `<g class="${cls}" transform="translate(${x} ${y}) scale(${size / 22})"><path d="${DUCK.body}" fill="#f3ece8"/><path d="${DUCK.line}" fill="#0b0707"/><path d="${DUCK.eye}" fill="#e1252f"/></g>`
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const wrap = (s, max) => s.split(' ').reduce((ls, w) => {
   const last = ls[ls.length - 1]
   if (last && (last + ' ' + w).length <= max) ls[ls.length - 1] = last + ' ' + w
@@ -91,12 +91,12 @@ const heroCss = `.core{animation:pulse 3.2s ease-in-out infinite;transform-box:f
 @keyframes pulse{50%{transform:scale(1.12)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{translate:0 -3px}}`
 
 function cardSvg(p, i, t) {
-  const lines = wrap(p.line, 54).slice(0, 4)
-  const [chips] = flow(22, 168, 370, p.tags, t, true)
-  return `<rect x=".5" y=".5" width="409" height="209" rx="14" fill="${t.tile}" stroke="${t.line}"/>
+  const lines = wrap(p.line, 56).slice(0, 4)
+  const [chips] = flow(22, 192, 370, p.tags, t, true)
+  return `<rect x=".5" y=".5" width="409" height="231" rx="14" fill="${t.tile}" stroke="${t.line}"/>
   <text class="m" x="22" y="32" font-size="11" fill="${t.red}" letter-spacing="1">${String(i + 1).padStart(2, '0')} · ${esc(p.kind.toUpperCase())}</text>
   <text class="c" x="22" y="74" font-size="32" fill="${t.ink}">${esc(p.title.toUpperCase())}</text>
-  ${lines.map((l, j) => `<text class="s" x="22" y="${102 + j * 17}" font-size="16" fill="${t.mute}">${esc(l)}</text>`).join('')}${chips}`
+  ${lines.map((l, j) => `<text class="s" x="22" y="${108 + j * 21}" font-size="15" fill="${t.mute}">${esc(l)}</text>`).join('')}${chips}`
 }
 
 function practiceSvg(t) {
@@ -105,12 +105,87 @@ function practiceSvg(t) {
   const cols = practice.map((f, i) => {
     const x = 12 + i * (colW + 12)
     const title = wrap(f.title, 15)
-    const [chips, bottom] = flow(x + 16, 44 + title.length * 26 + 10, colW - 28, f.tools, t)
+    const [chips, bottom] = flow(x + 16, 44 + title.length * 29 + 14, colW - 28, f.tools, t)
     h = Math.max(h, bottom + 18)
     return [x, `<text class="m" x="${x + 16}" y="30" font-size="11" fill="${t.red}">0${i + 1}</text>
-    ${title.map((l, j) => `<text class="c" x="${x + 16}" y="${62 + j * 26}" font-size="22" fill="${t.ink}">${esc(l.toUpperCase())}</text>`).join('')}${chips}`]
+    ${title.map((l, j) => `<text class="c" x="${x + 16}" y="${62 + j * 29}" font-size="22" fill="${t.ink}">${esc(l.toUpperCase())}</text>`).join('')}${chips}`]
   })
   return [h, cols.map(([x, body]) => `<rect x="${x + .5}" y=".5" width="${colW}" height="${h - 1}" rx="14" fill="${t.tile}" stroke="${t.line}"/>${body}`).join('')]
+}
+
+// ---------- buttons + README ----------
+// Pill button in the portfolio's link style: bold mono caps + its drawn north-east arrow. Red = the main action.
+function buttonSvg(label, big, red, withDuck, t) {
+  const fs = big ? 13 : 10.5, h = big ? 40 : 28, pad = big ? 18 : 11, ls = 0.4
+  const lead = withDuck ? fs + 10 : 0
+  const tw = label.length * (fs * 0.6 + ls)
+  const w = Math.ceil(pad + lead + tw + 7 + fs + pad - 4)
+  const fg = red ? '#fff' : t.ink
+  return [w, h, `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${h / 2 - 0.5}" fill="${red ? t.red : t.tile}" stroke="${red ? t.red : t.line}"/>
+  ${withDuck ? duck(pad - 2, h / 2 - (fs + 4) / 2 - 1, fs + 4, t) : ''}
+  <text class="m" x="${pad + lead}" y="${h / 2 + fs * 0.36}" font-size="${fs}" font-weight="600" fill="${fg}" letter-spacing="${ls}">${esc(label.toUpperCase())}</text>
+  <g transform="translate(${pad + lead + tw + 5} ${h / 2 - fs / 2}) scale(${fs / 12}) rotate(-45 6 6)"><path d="M1.5 6H10M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="${red ? '#fff' : t.red}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>`]
+}
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${name}-dark.svg"><img alt="${esc(alt)}" src="assets/${name}-light.svg"${width ? ` width="${width}"` : ''}></picture>`
+const wanted = new Map() // button file name -> [label, big, red, duck]
+function button(label, url, { big = false, red = false, withDuck = false } = {}) {
+  const name = `btn-${slug(label)}-${big ? 'l' : 's'}${red ? '-red' : ''}${withDuck ? '-duck' : ''}`
+  wanted.set(name, [label, big, red, withDuck])
+  return `<a href="${url}">${pic(name, label)}</a>`
+}
+
+function readme() {
+  const cards = projects.map((p) => `<td width="50%" valign="top"><a href="${p.links[0][1]}">${pic('work-' + p.id, p.alt, '100%')}</a><br>${p.links.map(([l, u], i) => button(l, u, { red: i === 0 })).join(' ')}</td>`)
+  const rows = []
+  for (let i = 0; i < cards.length; i += 2) rows.push(`<tr>\n${cards.slice(i, i + 2).join('\n')}\n</tr>`)
+  return `<!-- Generated by scripts/build.mjs from scripts/content.mjs: edit those, not this file. -->
+<a href="${me.site}">${pic('hero', `${hero.big} ${hero.serif} ${me.full}, computer engineering student`, '100%')}</a>
+
+<p align="center">
+${nav.slice(0, 2).map(([l, u], i) => button(l, u, { big: true, red: i === 0, withDuck: i === 0 })).join('\n')}
+</p>
+<p align="center">
+${nav.slice(2).map(([l, u]) => button(l, u)).join('\n')}
+</p>
+<p align="center"><sub>${me.sub} · ${hero.foot}</sub></p>
+
+> ${me.quote}
+
+${me.motto}
+
+## 01 — Selected work
+
+<table>
+${rows.join('\n')}
+</table>
+
+## 02 — Live on the web
+
+Everything here is running right now. Click and try it.
+
+| Site | What it is | Links |
+|---|---|---|
+${live.map((s) => `| **${s.name}** | ${s.what} | ${button('Open', s.url, { red: true })} ${button('Code', s.code)} |`).join('\n')}
+
+## 03 — Practice
+
+${pic('practice', 'Practice: embedded and hardware, full-stack web, machine learning and data, systems and networks', '100%')}
+
+## 04 — Experience
+
+${experience.head}<br>
+${experience.line}
+
+## 05 — Activity
+
+${pic('activity', 'Contribution calendar for the last 12 months, with streaks', '100%')}
+
+${pic('stack', 'Languages across my repositories, and recent GitHub activity', '100%')}
+
+<sub>Cards redraw every day from my public GitHub data (<a href=".github/workflows/cards.yml">workflow</a>). Quack.</sub>
+`
 }
 
 // ---------- live GitHub data ----------
@@ -162,7 +237,7 @@ function activitySvg(days, t) {
   ${months.join('')}${grid}
   <path d="M0 ${y + 30} q 15 -6 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" fill="none" stroke="${t.red}" stroke-opacity=".5" class="wave"/>
   <g class="swim">${duck(0, y + 6, 26, t)}</g>
-  ${stats.map(([n, l], i) => `<text class="c" x="${22 + i * 164}" y="${y + 90}" font-size="38" fill="${i === 0 ? t.red : t.ink}">${n}</text><text class="m" x="${22 + i * 164}" y="${y + 110}" font-size="11" fill="${t.mute}">${esc(l)}</text>`).join('')}`
+  ${stats.map(([n, l], i) => `<text class="c" x="${22 + i * 164}" y="${y + 90}" font-size="38" fill="${i === 0 ? t.red : t.ink}">${n}</text><text class="m" x="${22 + i * 164}" y="${y + 114}" font-size="11" fill="${t.mute}">${esc(l)}</text>`).join('')}`
 }
 const activityCss = `.swim{animation:swim 22s linear infinite}.wave{animation:wave 3s linear infinite}
 @keyframes swim{from{transform:translateX(860px)}to{transform:translateX(-40px)}}@keyframes wave{to{transform:translateX(-60px)}}`
@@ -208,19 +283,29 @@ console.assert(summarize([{ type: 'PushEvent', repo: { name: 'NeoN1015/X' }, cre
 
 // ---------- build ----------
 await mkdir(OUT, { recursive: true })
+// static cards first, so a GitHub API failure below still leaves them up to date
+await writeFile(new URL('../README.md', import.meta.url), readme())
+for (const [name, t] of Object.entries(THEMES)) {
+  for (const [file, [label, big, red, withDuck]] of wanted) {
+    const [w, h, body] = buttonSvg(label, big, red, withDuck, t)
+    await save(`${file}-${name}.svg`, w, h, body)
+  }
+  await save(`hero-${name}.svg`, 840, 360, heroSvg(t), heroCss)
+  for (const [i, p] of projects.entries()) await save(`work-${p.id}-${name}.svg`, 410, 248, cardSvg(p, i, t))
+  const [ph, pbody] = practiceSvg(t)
+  await save(`practice-${name}.svg`, 840, ph, pbody)
+}
+
 const [days, repos, events] = await Promise.all([
   calendar(),
-  gh(`/users/${me.handle}/repos?per_page=100&type=owner`).then((rs) => rs.filter((r) => !r.fork)),
+  // the profile repo itself is just this script: leave it out of the language mix
+  gh(`/users/${me.handle}/repos?per_page=100&type=owner`).then((rs) => rs.filter((r) => !r.fork && r.name !== me.handle)),
   gh(`/users/${me.handle}/events/public?per_page=100`).then(summarize),
 ])
 const langs = {}
 for (const r of repos) for (const [k, v] of Object.entries(await gh(`/repos/${me.handle}/${r.name}/languages`))) langs[k] = (langs[k] ?? 0) + v
 
 for (const [name, t] of Object.entries(THEMES)) {
-  await save(`hero-${name}.svg`, 840, 360, heroSvg(t), heroCss)
-  for (const [i, p] of projects.entries()) await save(`work-${p.id}-${name}.svg`, 410, 210, cardSvg(p, i, t))
-  const [ph, pbody] = practiceSvg(t)
-  await save(`practice-${name}.svg`, 840, ph, pbody)
   const cell = Math.min(14, Math.floor(796 / (Math.max(...days.map((d) => d.week)) + 1)))
   await save(`activity-${name}.svg`, 840, 58 + 7 * cell + 128, activitySvg(days, t), activityCss)
   await save(`stack-${name}.svg`, 840, 220, stackSvg(repos, langs, events, t))
