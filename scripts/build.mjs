@@ -83,7 +83,7 @@ function heroSvg(t) {
   <text class="s" x="804" y="292" font-size="56" font-style="italic" text-anchor="end" fill="${t.ink}">${esc(a)} <tspan fill="${t.red}">${esc(b)}</tspan></text>
   <line x1="36" y1="318" x2="804" y2="318" stroke="${t.line}"/>
   <text class="m" x="36" y="340" font-size="11" fill="${t.mute}" letter-spacing="1">${esc(hero.foot.toUpperCase())}</text>
-  <text class="m" x="804" y="340" font-size="11" fill="${t.mute}" text-anchor="end" letter-spacing="1">${esc(me.full.toUpperCase())} · CPE ’27</text>`
+  <text class="m" x="804" y="340" font-size="11" fill="${t.mute}" text-anchor="end" letter-spacing="1">${esc(me.full.toUpperCase())}</text>`
 }
 const heroCss = `.core{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .halo{animation:spin 24s linear infinite}.halo2{animation:spin 40s linear infinite reverse}
