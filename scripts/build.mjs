@@ -264,13 +264,16 @@ function stackSvg(repos, langs, events, t) {
   <text class="m" x="452" y="30" font-size="11" fill="${t.red}" letter-spacing="1">RECENT</text>${list || `<text class="m" x="452" y="60" font-size="12" fill="${t.mute}">Quiet lately. Quack.</text>`}`
 }
 
-// Public events → "pushed PsycheScan ×4", merging repeats in a row
-const VERBS = { PushEvent: 'pushed', WatchEvent: 'starred', ForkEvent: 'forked', ReleaseEvent: 'released', PullRequestEvent: 'pr', IssuesEvent: 'issue', PublicEvent: 'opened up' }
-function summarize(raw) {
+// Public events → "pushed PsycheScan ×4", merging repeats in a row.
+// 'created' comes from the repos' own dates: the event feed lags and reports a new repo as a new branch.
+const VERBS = { created: 'created', PushEvent: 'pushed', WatchEvent: 'starred', ForkEvent: 'forked', ReleaseEvent: 'released', PullRequestEvent: 'pr', IssuesEvent: 'issue', PublicEvent: 'opened up' }
+function summarize(events, repos = []) {
+  const raw = [...events, ...repos.map((r) => ({ type: 'created', repo: { name: r.full_name }, created_at: r.created_at }))]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
   const out = []
   for (const e of raw) {
-    const verb = e.type === 'CreateEvent' ? (e.payload?.ref_type === 'repository' ? 'created' : null) : VERBS[e.type]
-    if (!verb) continue
+    const verb = VERBS[e.type]
+    if (!verb || e.repo.name === `${me.handle}/${me.handle}`) continue
     const repo = e.repo.name.startsWith(me.handle + '/') ? e.repo.name.slice(me.handle.length + 1) : e.repo.name
     const prev = out[out.length - 1]
     if (prev && prev.verb === verb && prev.repo === repo) prev.count++
@@ -285,6 +288,7 @@ console.assert(JSON.stringify(streaks(D([1, 1, 0, 1, 1, 1, 0]))) === '{"longest"
 console.assert(JSON.stringify(streaks(D([1, 0, 0]))) === '{"longest":1,"current":0}', 'streak: broken')
 console.assert(wrap('aa bb cc', 5).join('|') === 'aa bb|cc', 'wrap')
 console.assert(summarize([{ type: 'PushEvent', repo: { name: 'NeoN1015/X' }, created_at: 'z' }, { type: 'PushEvent', repo: { name: 'NeoN1015/X' }, created_at: 'y' }])[0].count === 2, 'merge events')
+console.assert(summarize([{ type: 'PushEvent', repo: { name: 'NeoN1015/NeoN1015' }, created_at: '3' }, { type: 'WatchEvent', repo: { name: 'a/b' }, created_at: '1' }], [{ full_name: 'NeoN1015/X', created_at: '2' }]).map((e) => e.verb).join() === 'created,starred', 'created repos in date order, profile repo skipped')
 
 // ---------- build ----------
 await mkdir(OUT, { recursive: true })
@@ -294,7 +298,7 @@ readme() // collects the buttons it needs into `wanted`
 for (const [name, t] of Object.entries(THEMES)) {
   for (const [file, [label, big, red, withDuck]] of wanted) {
     const [w, h, body] = buttonSvg(label, big, red, withDuck, t)
-    await save(`${file}-${name}.svg`, w, h, body)
+    await save(`${file}-${name}.svg`, w, h + 6, body) // 6px clear below, so wrapped rows don't touch
   }
   await save(`hero-${name}.svg`, 840, 360, heroSvg(t), heroCss)
   for (const [i, p] of projects.entries()) await save(`work-${p.id}-${name}.svg`, 410, 248, cardSvg(p, i, t))
@@ -303,12 +307,13 @@ for (const [name, t] of Object.entries(THEMES)) {
 }
 await writeReadme()
 
-const [days, repos, events] = await Promise.all([
+const [days, repos, rawEvents] = await Promise.all([
   calendar(),
   // the profile repo itself is just this script: leave it out of the language mix
   gh(`/users/${me.handle}/repos?per_page=100&type=owner`).then((rs) => rs.filter((r) => !r.fork && r.name !== me.handle)),
-  gh(`/users/${me.handle}/events/public?per_page=100`).then(summarize),
+  gh(`/users/${me.handle}/events/public?per_page=100`),
 ])
+const events = summarize(rawEvents, repos)
 const langs = {}
 for (const r of repos) for (const [k, v] of Object.entries(await gh(`/repos/${me.handle}/${r.name}/languages`))) langs[k] = (langs[k] ?? 0) + v
 
