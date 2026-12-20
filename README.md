@@ -70,6 +70,6 @@ System architect, tester, code reviewer and debugger for the BioSentinel ASF pla
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=e3e54b58"><img alt="Contribution calendar for the last 12 months, with streaks" src="assets/activity-light.svg?v=4952f204" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=da520a45"><img alt="Languages across my repositories, and recent GitHub activity" src="assets/stack-light.svg?v=6921ab45" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=71467413"><img alt="Languages across my repositories, and recent GitHub activity" src="assets/stack-light.svg?v=60e1e9a3" width="100%"></picture>
 
 <sub>Cards redraw every day from my public GitHub data (<a href=".github/workflows/cards.yml">workflow</a>). Quack.</sub>
