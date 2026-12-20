@@ -68,7 +68,7 @@ System architect, tester, code reviewer and debugger for the BioSentinel ASF pla
 
 ## 05 — Activity
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=c3394e9a"><img alt="Contribution calendar for the last 12 months, with streaks" src="assets/activity-light.svg?v=04630fb2" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=e3e54b58"><img alt="Contribution calendar for the last 12 months, with streaks" src="assets/activity-light.svg?v=4952f204" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=da520a45"><img alt="Languages across my repositories, and recent GitHub activity" src="assets/stack-light.svg?v=6921ab45" width="100%"></picture>
 
