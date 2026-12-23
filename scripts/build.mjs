@@ -102,10 +102,10 @@ function cardSvg(p, i, t) {
 }
 
 function practiceSvg(t) {
-  const colW = 198
+  const colW = 200.75 // 4 columns + 3 gaps of 12 = 839, leaving 1px for the border
   let h = 0
   const cols = practice.map((f, i) => {
-    const x = 12 + i * (colW + 12)
+    const x = i * (colW + 12)
     const title = wrap(f.title, 15)
     const [chips, bottom] = flow(x + 16, 44 + title.length * 29 + 14, colW - 28, f.tools, t)
     h = Math.max(h, bottom + 18)
@@ -144,8 +144,7 @@ function button(label, url, { big = false, red = false, withDuck = false } = {})
 function readme() {
   const cell = (attrs, html) => `<td ${attrs}>${html}</td>`
   const card = (p, width) => `<a href="${p.links[0][1]}">${pic('work-' + p.id, p.alt, width)}</a><br>${p.links.map(([l, u], i) => button(l, u, { red: i === 0 })).join(' ')}`
-  const half = 'width="50%" valign="top"'
-  const cells = projects.flatMap((p) => [cell(half, card(p, '100%')), ...(p.demo ? [cell(half, `<a href="${p.links[0][1]}"><img alt="${esc(p.demo[1])}" src="${p.demo[0]}" width="100%"></a>`)] : [])])
+  const cells = projects.map((p) => cell('width="50%" valign="top"', card(p, '100%')))
   // an odd one out sits centred on its own row
   if (cells.length % 2) cells[cells.length - 1] = cell('colspan="2" align="center"', card(projects.at(-1), '50%'))
   const rows = []

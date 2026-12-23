@@ -36,14 +36,13 @@ export const hero = {
   foot: 'Embedded · Full stack · Machine learning · Networks',
 }
 
-// `id` names the card file; `alt` describes the card image; the first link is red; `demo` puts a GIF beside the card.
+// `id` names the card file; `alt` describes the card image; the first link is red.
 // Karaoke Maker: its code is private. Link only to the preview repo, never to source or a Setup file.
 export const projects = [
   { id: 'karaoke', title: 'Karaoke Maker', kind: 'Featured · private code', alt: 'Karaoke Maker: turns any song into karaoke',
     line: 'A Windows app that turns a song into karaoke: it removes the singer, finds the lyrics and lights up each word as it is sung. Your phone is the remote.',
     tags: ['Python', 'Demucs', 'Whisper', 'Tkinter'],
-    links: [['See the preview', GH + 'Karaoke']],
-    demo: ['assets/karaoke-player.gif', 'The karaoke player: lyrics turn red word by word'] },
+    links: [['See the preview', GH + 'Karaoke']] },
   { id: 'psychescan', title: 'PsycheScan', kind: 'Thesis · 2025 – now', alt: 'PsycheScan: stress and anxiety detection with CNN-LSTM and ESP32',
     line: 'Real-time early detection of stress and anxiety from vital-signs sensors, read by a hybrid CNN-LSTM model, with a browser-only site that records ESP32 sessions over USB.',
     tags: ['Python', 'CNN-LSTM', 'ESP32', 'React', 'Web Serial'],
@@ -106,7 +105,7 @@ export const experience = {
 
 export const practice = [
   { title: 'Embedded & hardware', tools: ['Arduino', 'ESP32', 'C / C++', 'Sensors', 'Circuit design', 'Proteus', 'Assembly', 'PlatformIO'] },
-  { title: 'Full-stack web', tools: ['React', 'JavaScript', 'PHP', 'Node.js', 'Tailwind', 'SQLite', 'MySQL', 'Firebase'] },
-  { title: 'Machine learning & data', tools: ['Python', 'CNN-LSTM', 'MATLAB', 'Recharts', 'Leaflet.js'] },
-  { title: 'Systems & networks', tools: ['Docker', 'Git', 'Cisco PT', 'OSI & routing', 'Security', 'Java', 'Figma'] },
+  { title: 'Full-stack web', tools: ['React', 'JavaScript', 'PHP', 'Node.js', 'Tailwind', 'SQLite', 'MySQL', 'Firebase', 'Supabase'] },
+  { title: 'Machine learning & data', tools: ['Python', 'TensorFlow', 'CNN-LSTM', 'Whisper', 'Demucs', 'MATLAB', 'Recharts', 'Leaflet.js'] },
+  { title: 'Systems & networks', tools: ['Docker', 'Git', 'Cisco PT', 'OSI & routing', 'Security', 'Java', 'C#', 'Tkinter', 'Figma'] },
 ]
