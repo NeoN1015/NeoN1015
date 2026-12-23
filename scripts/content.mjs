@@ -19,6 +19,7 @@ export const nav = [
   ['Portfolio', IO + 'NEON_PORTFOLIO/'],
   ['Repositories', 'https://github.com/NeoN1015?tab=repositories'],
   ['PsycheScan', IO + 'PsycheScan/official/'],
+  ['Sprint Slayer', IO + 'SPRINT-SLAYER/'],
   ['Event Calendar', IO + 'Calendar/calendar.html'],
   ['CDM site', IO + 'CDMwebsite/cdm.html'],
   ['Cupang site', IO + 'CUPANG-ELEMENTARY-SCHOOL-/'],
@@ -35,12 +36,22 @@ export const hero = {
   foot: 'Embedded · Full stack · Machine learning · Networks',
 }
 
-// Newest first. `id` names the card file; `alt` describes the card image; the first link is red.
+// `id` names the card file; `alt` describes the card image; the first link is red; `demo` puts a GIF beside the card.
+// Karaoke Maker: its code is private. Link only to the preview repo, never to source or a Setup file.
 export const projects = [
+  { id: 'karaoke', title: 'Karaoke Maker', kind: 'Featured · private code', alt: 'Karaoke Maker: turns any song into karaoke',
+    line: 'A Windows app that turns a song into karaoke: it removes the singer, finds the lyrics and lights up each word as it is sung. Your phone is the remote.',
+    tags: ['Python', 'Demucs', 'Whisper', 'Tkinter'],
+    links: [['See the preview', GH + 'Karaoke']],
+    demo: ['assets/karaoke-player.gif', 'The karaoke player: lyrics turn red word by word'] },
   { id: 'psychescan', title: 'PsycheScan', kind: 'Thesis · 2025 – now', alt: 'PsycheScan: stress and anxiety detection with CNN-LSTM and ESP32',
     line: 'Real-time early detection of stress and anxiety from vital-signs sensors, read by a hybrid CNN-LSTM model, with a browser-only site that records ESP32 sessions over USB.',
     tags: ['Python', 'CNN-LSTM', 'ESP32', 'React', 'Web Serial'],
     links: [['Live site', IO + 'PsycheScan/official/'], ['Data site', IO + 'PsycheScan/'], ['Code', GH + 'PsycheScan'], ['Collector', GH + 'DATA-GATHERING']] },
+  { id: 'sprintslayer', title: 'Sprint Slayer', kind: 'Web + desktop + mobile · 2026', alt: 'Sprint Slayer: a Scrum board where every sprint is a boss fight',
+    line: 'A Scrum board where every sprint is a boss fight: plan tasks, finish them with proof, and each one hits the boss. In sync on Windows, Android and the web.',
+    tags: ['JavaScript', 'Supabase', 'WebView2', 'Android'],
+    links: [['Play the demo', IO + 'SPRINT-SLAYER/'], ['Code', GH + 'SPRINT-SLAYER']] },
   { id: 'smartpos', title: 'SmartPOS', kind: 'Full stack · 2026', alt: 'SmartPOS: point of sale with a decision-support dashboard',
     line: 'Role-based point of sale for small businesses: sales, receipts and live inventory, plus a decision-support dashboard with profit, top sellers and restock alerts.',
     tags: ['React', 'PHP', 'SQLite', 'Tailwind', 'Recharts'],
@@ -49,10 +60,6 @@ export const projects = [
     line: 'A Windows app that estimates what a PC draws and what it costs: live watts on a 3D desk, billing cycles, app tracking, and an LSTM that flags unusual use.',
     tags: ['Python', 'Tkinter', 'SQLite', 'LSTM'],
     links: [['Code', GH + 'PC-MONITORING']] },
-  { id: 'karaoke', title: 'Karaoke Maker', kind: 'Desktop app · in development', alt: 'Karaoke Maker: turns any song into karaoke',
-    line: 'A Windows app that turns a song into karaoke: it removes the singer, finds the lyrics and lights up each word as it is sung. Your phone is the remote.',
-    tags: ['Python', 'Demucs', 'Whisper', 'Tkinter'],
-    links: [['Preview', GH + 'Karaoke']] },
   { id: 'calendar', title: 'Event Calendar', kind: 'Full stack · group project', alt: 'Event Calendar: full-stack calendar with drag and drop',
     line: 'A full-stack event calendar with drag and drop, month, week and day views, and saved events: FullCalendar on GitHub Pages, an Express and SQLite API on Render.',
     tags: ['Node.js', 'Express', 'SQLite', 'FullCalendar'],
@@ -84,6 +91,7 @@ export const live = [
   ['Portfolio', 'Stay curious, engineer everything: everything I build, in one place', IO + 'NEON_PORTFOLIO/', 'NEON_PORTFOLIO'],
   ['PsycheScan', 'Official site for the real-time stress and anxiety detector', IO + 'PsycheScan/official/', 'PsycheScan'],
   ['PsycheScan Collect', 'Records ESP32 sensor sessions in the browser over Web Serial', IO + 'PsycheScan/', 'DATA-GATHERING'],
+  ['Sprint Slayer', 'Scrum board where finished tasks hit a boss. No account needed', IO + 'SPRINT-SLAYER/', 'SPRINT-SLAYER'],
   ['Event Calendar', 'Drag-and-drop calendar backed by a live Express API', IO + 'Calendar/calendar.html', 'Calendar'],
   ['Colegio de Muntinlupa', 'Proposed school website', IO + 'CDMwebsite/cdm.html', 'CDMwebsite'],
   ['Cupang Elementary School', 'Proposed school website', IO + 'CUPANG-ELEMENTARY-SCHOOL-/', 'CUPANG-ELEMENTARY-SCHOOL-'],
